@@ -52,6 +52,64 @@ export default {
       description: 'Uploader un flyer au format PDF (alternatif à l\'image)'
     },
     {
+      name: 'videos',
+      title: 'Vidéos',
+      type: 'array',
+      description: '"Lien vidéo" : coller l\'adresse d\'une vidéo (YouTube, Facebook, Vimeo…) — YouTube s\'affiche directement sur le site, les autres sous forme de bouton "Voir la vidéo". "Vidéo uploadée" : envoyer un fichier vidéo depuis l\'ordinateur (de préférence court, moins de 50 Mo).',
+      of: [
+        {
+          type: 'object',
+          name: 'video_upload',
+          title: 'Vidéo uploadée',
+          fields: [
+            {
+              name: 'fichier',
+              title: 'Fichier vidéo',
+              type: 'file',
+              options: { accept: 'video/*' },
+              validation: Rule => Rule.required()
+            },
+            {
+              name: 'legende',
+              title: 'Légende (facultatif)',
+              type: 'string'
+            }
+          ],
+          preview: {
+            select: { legende: 'legende' },
+            prepare({ legende }) {
+              return { title: legende || 'Vidéo uploadée' }
+            }
+          }
+        },
+        {
+          type: 'object',
+          name: 'video_lien',
+          title: 'Lien vidéo',
+          fields: [
+            {
+              name: 'url',
+              title: 'Adresse de la vidéo',
+              type: 'url',
+              description: 'Ex: https://www.youtube.com/watch?v=abc123 ou https://youtu.be/abc123',
+              validation: Rule => Rule.required().uri({ scheme: ['http', 'https'] })
+            },
+            {
+              name: 'legende',
+              title: 'Légende (facultatif)',
+              type: 'string'
+            }
+          ],
+          preview: {
+            select: { url: 'url', legende: 'legende' },
+            prepare({ url, legende }) {
+              return { title: legende || 'Vidéo', subtitle: url }
+            }
+          }
+        }
+      ]
+    },
+    {
       name: 'lieu',
       title: 'Lieu',
       type: 'string',
